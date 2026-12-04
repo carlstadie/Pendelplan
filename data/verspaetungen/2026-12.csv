@@ -2031,3 +2031,27 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|98070|3|86|4122026|900230999|arrivals,2026-12-04,S Potsdam Hauptbahnhof,arr,RB21,regional,2026-12-04T17:37:00+01:00,8.0,0,2
 1|123077|0|86|4122026|900230999|arrivals,2026-12-04,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-04T17:51:00+01:00,0.0,0,3
 1|97118|0|86|4122026|900230999|arrivals,2026-12-04,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-04T17:46:00+01:00,9.0,0,2
+1|4090|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-04T20:32:00+01:00,0.0,1,4
+1|121422|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,7,suburban,2026-12-04T20:32:00+01:00,0.0,1,4
+1|98965|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,RE7,regional,2026-12-04T20:34:00+01:00,0.0,0,5
+1|36|1|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,S1,suburban,2026-12-04T20:34:00+01:00,1.0,0,4
+1|97171|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,RE1,regional,2026-12-04T20:43:00+01:00,0.0,0,5
+1|4487|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-04T20:42:00+01:00,4.0,0,4
+1|98080|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,RB21,regional,2026-12-04T20:52:00+01:00,0.0,0,6
+1|4049|11|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-04T20:53:00+01:00,1.0,0,1
+1|51|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,S1,suburban,2026-12-04T20:54:00+01:00,1.0,0,3
+1|97095|0|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,RE1,regional,2026-12-04T20:39:00+01:00,17.0,0,6
+1|4090|1|86|4122026|900053301|departures,2026-12-04,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-04T20:52:00+01:00,4.0,0,4
+1|63|40|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S1,suburban,2026-12-04T20:16:00+01:00,0.0,1,2
+1|4486|1|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:02:00+01:00,2.0,0,4
+1|4102|8|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:12:00+01:00,1.0,0,4
+1|97154|1|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,RE1,regional,2026-12-04T20:20:00+01:00,0.0,0,5
+1|4492|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:22:00+01:00,1.0,0,4
+1|4090|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:32:00+01:00,0.0,1,4
+1|98965|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,RE7,regional,2026-12-04T20:33:00+01:00,0.0,0,5
+1|97171|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,RE1,regional,2026-12-04T20:42:00+01:00,0.0,0,5
+1|4487|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:42:00+01:00,3.0,0,4
+1|98080|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,RB21,regional,2026-12-04T20:51:00+01:00,-1.0,0,6
+1|4049|11|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:52:00+01:00,0.0,0,1
+1|4090|1|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-04T20:52:00+01:00,2.0,0,4
+1|97095|0|86|4122026|900053301|arrivals,2026-12-04,S Wannsee Bhf (Berlin),arr,RE1,regional,2026-12-04T20:38:00+01:00,17.0,0,6
