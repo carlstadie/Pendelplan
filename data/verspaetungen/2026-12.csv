@@ -2570,3 +2570,8 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|13|17|86|5122026|900066102|departures,2026-12-05,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-05T13:29:00+01:00,0.0,0,1
 1|460|12|86|5122026|900066102|departures,2026-12-05,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-05T13:39:00+01:00,1.0,0,2
 1|13|18|86|5122026|900066102|departures,2026-12-05,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-05T13:49:00+01:00,1.0,0,1
+1|4098|1|86|5122026|900230999|departures,2026-12-05,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-05T13:21:00+01:00,1.0,0,6
+1|4098|3|86|5122026|900230999|departures,2026-12-05,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-05T14:01:00+01:00,2.0,0,6
+1|4483|4|86|5122026|900230999|departures,2026-12-05,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-05T14:11:00+01:00,1.0,0,7
+1|4098|4|86|5122026|900230999|departures,2026-12-05,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-05T14:21:00+01:00,2.0,0,6
+1|98045|2|86|5122026|900230999|departures,2026-12-05,S Potsdam Hauptbahnhof,dep,RB21,regional,2026-12-05T14:23:00+01:00,0.0,0,3
