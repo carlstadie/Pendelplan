@@ -4429,3 +4429,16 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|114|27|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T16:16:00+01:00,2.0,0,1
 1|474|24|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T16:19:00+01:00,0.0,0,2
 1|6909|8|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T16:24:00+01:00,0.0,0,2
+1|42|40|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T19:29:00+01:00,0.0,0,2
+1|474|34|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T19:39:00+01:00,1.0,0,2
+1|42|41|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T19:49:00+01:00,1.0,0,2
+1|474|35|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T19:59:00+01:00,0.0,0,2
+1|52|0|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T20:09:00+01:00,0.0,0,2
+1|114|39|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T20:16:00+01:00,2.0,0,1
+1|474|36|86|8122026|900066102|departures,2026-12-08,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-08T20:19:00+01:00,2.0,0,2
+1|42|40|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T19:29:00+01:00,0.0,0,2
+1|42|41|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T19:49:00+01:00,0.0,0,2
+1|474|35|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T19:59:00+01:00,0.0,0,2
+1|52|0|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T20:09:00+01:00,-1.0,0,2
+1|114|39|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T20:16:00+01:00,1.0,0,1
+1|474|36|86|8122026|900066102|arrivals,2026-12-08,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-08T20:19:00+01:00,1.0,0,2
