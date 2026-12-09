@@ -640,13 +640,21 @@ function dirInfo() {
 }
 
 // ------------------------------------------------------------------ API
-async function api(path, params) {
-  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
-  try {
-    const r = await fetch(`${API}${path}?${new URLSearchParams(params)}`, { signal: ctl.signal });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.json();
-  } finally { clearTimeout(to); }
+async function api(path, params, tries = 3) {
+  for (let i = 0; ; i++) {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(`${API}${path}?${new URLSearchParams(params)}`, { signal: ctl.signal });
+      if (r.ok) return await r.json();
+      const err = new Error(`HTTP ${r.status}`); err.status = r.status;
+      if (r.status < 500 && r.status !== 429) throw Object.assign(err, { final: true });
+      throw err;
+    } catch (e) {
+      // the public VBB API often answers 502/503 or hangs for a moment: try again a few times
+      if (e.final || i >= tries - 1 || !navigator.onLine) throw e;
+      await new Promise(res => setTimeout(res, 1500 * (i + 1)));
+    } finally { clearTimeout(to); }
+  }
 }
 async function stopId(name) {
   const key = "gc-stop-" + name, c = store.get(key, null);
@@ -730,19 +738,44 @@ function summarize(j) {
   };
 }
 
-async function collectLive(fromId, toId, startMs, endMs) {
+// Two searches (shortest and comfortable transfer time) run at the same time, page by page.
+// onProgress gets everything found so far after each first page, so the list can show up early.
+async function collectLive(fromId, toId, startMs, endMs, onProgress) {
   const found = new Map();
-  for (const tt of [...new Set([Math.min(CFG.wsSame, CFG.umstieg), CFG.puffer])]) {
+  let lastErr = null;
+  const pass = async tt => {
     const base = { from: fromId, to: toId, results: "6", transferTime: String(tt), stopovers: "false", remarks: "true", language: "de" };
-    let res = await api("/journeys", { ...base, departure: new Date(startMs).toISOString() });
-    for (let page = 0; page < 8; page++) {
-      let last = null;
-      for (const j of res.journeys || []) { const s = summarize(j); if (!s) continue; if (s.dep >= startMs && s.dep <= endMs) found.set(s.key, s); last = s.dep; }
-      if (!res.laterRef || last === null || last > endMs) break;
-      res = await api("/journeys", { ...base, laterThan: res.laterRef });
-    }
-  }
+    try {
+      let res = await api("/journeys", { ...base, departure: new Date(startMs).toISOString() });
+      for (let page = 0; page < 8; page++) {
+        let last = null;
+        for (const j of res.journeys || []) { const s = summarize(j); if (!s) continue; if (s.dep >= startMs && s.dep <= endMs) found.set(s.key, s); last = s.dep; }
+        if (page === 0 && onProgress && found.size) onProgress([...found.values()]);
+        if (!res.laterRef || last === null || last > endMs) break;
+        res = await api("/journeys", { ...base, laterThan: res.laterRef });
+      }
+    } catch (e) { lastErr = e; }   // keep what we have; the other search may still work
+  };
+  await Promise.all([...new Set([Math.min(CFG.wsSame, CFG.umstieg), CFG.puffer])].map(pass));
+  if (!found.size && lastErr) throw lastErr;
   return [...found.values()];
+}
+
+// Last timetable that came in, per direction, so a timetable outage doesn't leave the page empty.
+// Shown with planned times only (live delays from back then would be misleading).
+const TT_KEY = d => "gc-timetable-" + d, TT_MAX_AGE = 12 * 60 * MIN;
+function rememberTimetable(js) {
+  try { store.set(TT_KEY(dir), { at: Date.now(), js: js.filter(s => s.dep > Date.now() - 30 * MIN) }); } catch { /* storage full: not important */ }
+}
+function rememberedTimetable(startMs, endMs) {
+  const c = store.get(TT_KEY(dir), null);
+  if (!c || Date.now() - c.at > TT_MAX_AGE) return null;
+  const js = c.js.filter(s => s.dep >= startMs && s.dep <= endMs).map(s => {
+    const first = s.sim[0], lastLeg = s.sim[s.sim.length - 1];
+    const sim = s.sim.map(l => ({ ...l, dep: l.pdep, arr: l.parr, realtime: false, delayMin: null }));
+    return { ...s, sim, dep: s.dep + (first.pdep - first.dep), arr: s.arr + (lastLeg.parr - lastLeg.arr), warns: [], cancelled: false, fromCache: true };
+  });
+  return js.length ? { at: c.at, js } : null;
 }
 
 // ------------------------------------------------------------------ demo timetable
@@ -870,20 +903,28 @@ async function loadDelays() {
   try { const r = await fetch("data/delays.json", { cache: "no-store" }); if (r.ok) delayData = await r.json(); } catch {}
 }
 
-async function fetchWindow(startMs, endMs) {
+async function fetchWindow(startMs, endMs, onProgress) {
   const D = dirInfo();
   if (forceDemo) return demoCollect(startMs, endMs);
   try {
     const [a, b] = await Promise.all([stopId(D.from), stopId(D.to)]);
-    const js = await collectLive(a.id, b.id, startMs, endMs);
-    state.demo = false; state.offline = false;
+    const js = await collectLive(a.id, b.id, startMs, endMs, onProgress);
+    state.demo = false; state.offline = false; state.cachedAt = null; state.why = null;
+    if (cond.unknown) { cond.updated = 0; setTimeout(() => loadConditions().then(render).catch(() => {}), 0); }   // API back: fetch the situation too
     if (!everLive) { everLive = true; store.set("gc-everlive", true); }
     return js;
   } catch (e) {
     state.err = e.message || String(e);
+    state.why = navigator.onLine ? "api" : "net";
     // Phone in the background, tunnel, flaky API: keep the real data we have and try again.
     // Only a device that has never reached the live API (e.g. a preview) gets the demo timetable.
-    if (everLive) { state.offline = true; throw e; }
+    if (everLive) {
+      state.offline = true;
+      // nothing on screen yet (page just opened): use the last timetable we got, planned times only
+      const mem = !state.js?.length && rememberedTimetable(startMs, endMs);
+      if (mem) { state.cachedAt = mem.at; return mem.js; }
+      throw e;
+    }
     state.demo = true;
     return demoCollect(startMs, endMs);
   }
@@ -906,22 +947,41 @@ function prepare(js) {
 }
 
 async function refresh() {
-  if (state.loading) return;
+  if (state.loading) { state.again = true; return; }   // e.g. direction changed while loading: run again afterwards
   state.loading = true; renderStatus();
   try {
-    try { await loadConditions(); } catch { /* conditions are optional */ }
+    const before = cond.updated;
+    const condDone = loadConditions().catch(() => { /* conditions are optional */ });
     await refreshTrains();
+    await condDone;
+    // the situation came in after the trains: redo the percentages with it (no new search)
+    if (cond.updated !== before && state.raw?.length) applyTrains(state.raw, state.windowEnd);
+    if (state.offline) scheduleRetry();   // showing the remembered timetable: keep trying
   } catch (e) {
     scheduleRetry();   // keep showing the last data, try again soon
   } finally {
     state.loading = false;
     render();
+    if (state.again) { state.again = false; setTimeout(refresh, 0); }
   }
 }
 async function refreshTrains() {
   const D = dirInfo(), now = Date.now();
   const start = now + (D.pre - 8) * MIN, end = now + (D.pre + 150) * MIN;
-  const js = prepare(await fetchWindow(start, end + 60 * MIN));
+  const forDir = dir;
+  const raw = await fetchWindow(start, end + 60 * MIN, part => {
+    if (dir !== forDir) return;
+    state.cachedAt = null; state.offline = false;   // live answers are coming in
+    applyTrains(part, end); render();
+  });
+  if (dir !== forDir) return;   // direction changed meanwhile, that search is under way
+  if (!state.offline && !state.demo) rememberTimetable(raw);   // only the main list, not other searches
+  applyTrains(raw, end);
+}
+// Simulation and numbers for a list of connections (also used for early and remembered lists)
+function applyTrains(raw, end) {
+  const D = dirInfo();
+  const js = prepare(raw);
   const sim = js.length ? new Sim(js, D.preSim, D.postSim) : null;
   js.forEach((s, i) => {
     s.score = sim ? sim.score(i) : 0;
@@ -934,7 +994,7 @@ async function refreshTrains() {
     const runs = sim ? sim.run(leave).arr : [];
     s.eArr = runs.length ? runs.reduce((a, v) => a + (Number.isFinite(v) ? v : s.arr + D.post * MIN + 40 * MIN), 0) / runs.length : s.arr + D.post * MIN;
   });
-  state = { ...state, js, sim, fetchedAt: Date.now(), windowEnd: end };
+  state = { ...state, js, raw, sim, fetchedAt: state.cachedAt || Date.now(), windowEnd: end };
 }
 
 // ------------------------------------------------------------------ weather (Open-Meteo, no key)
@@ -1089,15 +1149,16 @@ function demoDepartures() {
 async function loadConditions(force) {
   if (!force && Date.now() - cond.updated < 150000) return;
   const reasons = [], lines = {};
-  let deps = [];
-  if (state.demo) deps = demoDepartures();
+  let deps = [], gotAny = false;
+  if (state.demo) { deps = demoDepartures(); gotAny = true; }
   else {
     for (const name of [CFG.startStop, "S Wannsee", CFG.zielStop]) {
       try {
         const st = await stopId(name);
-        const r = await api(`/stops/${encodeURIComponent(st.id)}/departures`, { when: new Date(Date.now() - 30 * MIN).toISOString(), duration: "90", results: "120", remarks: "true", language: "de" });
+        const r = await api(`/stops/${encodeURIComponent(st.id)}/departures`, { when: new Date(Date.now() - 30 * MIN).toISOString(), duration: "90", results: "120", remarks: "true", language: "de" }, 1);
         deps.push(...(Array.isArray(r) ? r : r.departures || []));
-      } catch { /* one stop failing is fine */ }
+        gotAny = true;
+      } catch { break; /* API not answering: the extra info can wait, the connections come first */ }
     }
   }
   const seen = new Set(), notes = new Map();
@@ -1143,7 +1204,7 @@ async function loadConditions(force) {
   const wl = w?.level || 0;
   riskMult = { "*": 1 + .35 * wl };
   for (const [ln, x] of Object.entries(lines)) riskMult[ln] = 1 + .6 * x.level + .35 * wl;
-  cond = { level: Math.max(0, ...reasons.map(r => r.level)), reasons, lines, weather: w, updated: Date.now() };
+  cond = { level: Math.max(0, ...reasons.map(r => r.level)), reasons, lines, weather: w, updated: gotAny ? Date.now() : Date.now() - 120000, unknown: !gotAny };   // unknown: ask again in 30 s
 }
 
 
@@ -1552,7 +1613,7 @@ function renderBoardPlan(s) {
   $("b-route").textContent = `${D.fromLabel} → ${D.toLabel}`;
   $("b-status").hidden = true;
   if (!s) {
-    $("b-count").textContent = "--:--"; $("b-from").textContent = state.loading ? "Suche Verbindungen …" : "Nichts gefunden";
+    $("b-count").textContent = "--:--"; $("b-from").textContent = state.loading ? "Suche Verbindungen …" : state.offline ? (state.why === "net" ? "Kein Netz" : "Fahrplan nicht erreichbar") : "Nichts gefunden";
     $("b-to").textContent = ""; $("b-trains").innerHTML = ""; $("b-hist").innerHTML = ""; $("b-histlbl").innerHTML = ""; hideTrack(); return;
   }
   hideTrack();
@@ -1634,7 +1695,7 @@ function renderPlanCard(s, rows) {
 
 function renderList(rows, sel, best) {
   const D = dirInfo(), now = Date.now(), box = $("list");
-  if (!rows.length) { box.innerHTML = `<div class="opt"><span></span><span class="note">${state.loading ? "Lade …" : "Nichts mehr in nächster Zeit."}</span><span></span></div>`; return; }
+  if (!rows.length) { box.innerHTML = `<div class="opt"><span></span><span class="note">${state.loading ? "Lade …" : state.offline ? (state.why === "net" ? "Kein Netz. Sobald es wieder da ist, kommen die Verbindungen." : "Der VBB-Fahrplan antwortet gerade nicht. Ich versuche es alle 20 Sekunden.") : "Nichts mehr in nächster Zeit."}</span><span></span></div>`; return; }
   box.innerHTML = rows.map(s => {
     const leave = s.dep - D.pre * MIN, xs = s.sim.length > 1 ? nice(s.sim[0].destination) : "";
     const note = s.cancelled ? `<span class="note late">Ein Zug fällt aus</span>`
@@ -1892,8 +1953,9 @@ function rideHintsNatural(hs) { return hs; }
 function renderLage() {
   const el = $("lage"), lv = cond.level, rs = cond.reasons.filter(r => r.level > 0 || r.weather);
   if (!cond.updated) { el.innerHTML = ""; return; }
-  const label = ["Gerade läuft alles ruhig", "Gerade etwas holprig", "Gerade gibt's Störungen"][lv];
-  const sub = lv === 0 ? "keine Probleme bei S1, S7 und RE1" : "fließt schon in die Prozente ein";
+  // no departures came in: we don't know how the trains run, so don't claim "all calm"
+  const label = cond.unknown && lv === 0 ? "Lage gerade unbekannt" : ["Gerade läuft alles ruhig", "Gerade etwas holprig", "Gerade gibt's Störungen"][lv];
+  const sub = cond.unknown && lv === 0 ? "der VBB-Fahrplan antwortet nicht, Störungen sehe ich deshalb nicht" : lv === 0 ? "keine Probleme bei S1, S7 und RE1" : "fließt schon in die Prozente ein";
   el.innerHTML = `<details class="lage-d lv${lv}"${lv === 2 ? " open" : ""}><summary><span class="lg">${label}</span><span class="lsub">${sub}</span></summary>
     ${rs.length ? `<ul>${rs.map(r => `<li class="lv${r.level}">${esc(r.text)}</li>`).join("")}</ul>` : ""}
     ${state.demo ? `<p>In der Demo ausgedacht.</p>` : ""}</details>`;
@@ -2143,12 +2205,19 @@ function renderHistory() {
 // ------------------------------------------------------------------ status, header, main render
 function renderStatus() {
   const age = state.fetchedAt ? Math.round((Date.now() - state.fetchedAt) / 1000) : null;
-  const txt = state.loading ? "aktualisiere …" : age === null ? "" : age < 60 ? `vor ${age} s aktualisiert` : `vor ${Math.round(age / 60)} Min aktualisiert`;
-  const label = state.demo ? "Demo" : state.offline ? "Offline" : "Live";
+  const txt = state.loading ? (state.cachedAt ? `Stand ${hm(state.cachedAt)}, hole Live-Daten …` : "aktualisiere …") : age === null ? "" : age < 60 ? `vor ${age} s aktualisiert` : `vor ${Math.round(age / 60)} Min aktualisiert`;
+  const label = state.demo ? "Demo" : state.cachedAt ? "Fahrplan" : state.offline ? "Offline" : "Live";
   const txt2 = state.offline && !state.loading ? (state.fetchedAt ? `Stand ${hm(state.fetchedAt)}, versuche es gleich nochmal` : "versuche es gleich nochmal") : txt;
   $("status").innerHTML = `<span class="dot ${state.demo || state.offline ? "demo" : ""}"></span><b>${label}</b><span>${txt2}</span>`;
   const b = $("banner");
-  if (state.offline && !state.demo) { b.hidden = false; b.innerHTML = `<b>Gerade keine Verbindung.</b> ${state.fetchedAt ? `Du siehst die echten Abfahrten von ${hm(state.fetchedAt)}.` : "Sobald wieder Netz da ist, kommen die Abfahrten."}`; }
+  if (state.offline && !state.demo) {
+    b.hidden = false;
+    const head = state.why === "net" ? "<b>Kein Netz.</b>" : "<b>Der VBB-Fahrplan antwortet gerade nicht.</b>";
+    const body = state.cachedAt ? `Du siehst den Fahrplan von ${hm(state.cachedAt)} mit Planzeiten, ohne aktuelle Verspätungen oder Ausfälle.`
+      : state.fetchedAt ? `Du siehst die echten Abfahrten von ${hm(state.fetchedAt)}.`
+      : state.why === "net" ? "Sobald wieder Netz da ist, kommen die Abfahrten." : "Das liegt an der öffentlichen Schnittstelle, nicht an dir. Ich versuche es alle 20 Sekunden.";
+    b.innerHTML = `${head} ${body}`;
+  }
   else if (forceDemo) { b.hidden = false; b.innerHTML = `<b>Demo-Modus:</b> ausgedachte Abfahrten nach dem echten Muster.`; }
   else if (state.demo) { b.hidden = false; b.innerHTML = `<b>Keine Live-Daten.</b> Du siehst einen ausgedachten Fahrplan nach dem echten Muster. Auf der echten Seite kommen hier die richtigen Abfahrten.`; }
   else b.hidden = true;
@@ -2253,7 +2322,8 @@ function setDir(d) {
   pastLabel(); $("past-res").innerHTML = "";
   $("target").value = dir === "out" ? "08:30" : "18:00";
   $("result").innerHTML = `<small>Sagt dir, wann du spätestens losmusst.</small>`;
-  state.js = []; state.sim = null; render(); updateShare();
+  state.js = []; state.raw = []; state.sim = null; state.cachedAt = null;
+  showRemembered(); render(); updateShare();
   refresh().then(planArrival);
 }
 $("d-out").addEventListener("click", () => setDir("out"));
@@ -2350,6 +2420,18 @@ window.addEventListener("pageshow", e => { if (e.persisted) { refresh(); if (act
 
 if (dir === "back") $("target").value = "18:00";
 fillSettings(); renderHeader(); renderStatus();
+// Opening the page: show the last timetable at once (marked as such), then load live data
+function showRemembered() {
+  if (forceDemo || state.js?.length) return;
+  const D = dirInfo(), now = Date.now();
+  const end = now + (D.pre + 150) * MIN;
+  const mem = rememberedTimetable(now + (D.pre - 8) * MIN, end + 60 * MIN);
+  if (!mem) return;
+  state.cachedAt = mem.at;
+  applyTrains(mem.js, end);
+  render();
+}
+showRemembered();
 loadDelays().then(refresh).then(() => { planArrival(); if (activeTrip()) pollTrip(true); });
 
 })();
