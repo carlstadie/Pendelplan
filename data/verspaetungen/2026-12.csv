@@ -7160,3 +7160,8 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|106768|4|86|11122026|900230999|arrivals,2026-12-11,S Potsdam Hauptbahnhof,arr,RB20,regional,2026-12-11T16:43:00+01:00,0.0,0,3
 1|104775|0|86|11122026|900230999|arrivals,2026-12-11,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-11T16:46:00+01:00,0.0,0,4
 1|133133|0|86|11122026|900230999|arrivals,2026-12-11,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-11T16:51:00+01:00,0.0,0,3
+1|3620|0|86|11122026|900230999|departures,2026-12-11,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-11T17:21:00+01:00,0.0,1,6
+1|3617|19|86|11122026|900230999|departures,2026-12-11,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-11T17:01:00+01:00,1.0,0,6
+1|3975|0|86|11122026|900230999|departures,2026-12-11,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-11T17:11:00+01:00,1.0,0,7
+1|3953|18|86|11122026|900230999|arrivals,2026-12-11,S Potsdam Hauptbahnhof,arr,S7,suburban,2026-12-11T17:12:00+01:00,0.0,1,6
+1|104799|2|86|11122026|900230999|arrivals,2026-12-11,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-11T17:29:00+01:00,5.0,0,3
