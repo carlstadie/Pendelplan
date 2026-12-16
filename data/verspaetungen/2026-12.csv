@@ -13684,3 +13684,6 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|184|0|86|15122026|900066102|arrivals,2026-12-16,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-16T01:16:00+01:00,0.0,1,1
 1|99|11|86|15122026|900066102|arrivals,2026-12-16,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-16T01:09:00+01:00,0.0,0,2
 1|132892|0|86|16122026|900066102|arrivals,2026-12-16,S Botanischer Garten (Berlin),arr,1,suburban,2026-12-16T01:15:00+01:00,12.0,0,1
+1|3701|4|86|15122026|900230999|arrivals,2026-12-16,S Potsdam Hauptbahnhof,arr,S7,suburban,2026-12-16T01:42:00+01:00,14.0,0,6
+1|3701|4|86|15122026|900053301|departures,2026-12-16,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-16T01:33:00+01:00,14.0,0,1
+1|3701|4|86|15122026|900053301|arrivals,2026-12-16,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-16T01:32:00+01:00,14.0,0,1
