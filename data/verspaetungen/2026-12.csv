@@ -13690,3 +13690,8 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|132920|0|86|16122026|900230999|departures,2026-12-16,S Potsdam Hauptbahnhof,dep,RE1,regional,2026-12-16T02:42:00+01:00,0.0,1,4
 1|132920|0|86|16122026|900230999|arrivals,2026-12-16,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-16T02:42:00+01:00,0.0,1,4
 1|132920|0|86|16122026|900053301|arrivals,2026-12-16,S Wannsee Bhf (Berlin),arr,RE1,regional,2026-12-16T02:52:00+01:00,6.0,0,6
+1|3717|0|86|16122026|900230999|departures,2026-12-16,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-16T03:41:00+01:00,1.0,0,7
+1|25738|0|86|16122026|900230999|departures,2026-12-16,S Potsdam Hauptbahnhof,dep,ICE 646,express,2026-12-16T03:49:00+01:00,0.0,0,3
+1|25738|0|86|16122026|900230999|arrivals,2026-12-16,S Potsdam Hauptbahnhof,arr,ICE 646,express,2026-12-16T03:47:00+01:00,1.0,0,3
+1|3717|0|86|16122026|900053301|departures,2026-12-16,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-16T03:52:00+01:00,1.0,0,4
+1|3717|0|86|16122026|900053301|arrivals,2026-12-16,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-16T03:52:00+01:00,0.0,0,4
