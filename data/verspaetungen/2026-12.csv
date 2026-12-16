@@ -15208,3 +15208,16 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|3166|0|86|16122026|900053301|arrivals,2026-12-16,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-16T23:52:00+01:00,1.0,0,4
 1|103175|7|86|16122026|900066102|departures,2026-12-16,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-16T23:49:00+01:00,1.0,0,2
 1|103175|7|86|16122026|900066102|arrivals,2026-12-16,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-16T23:49:00+01:00,0.0,0,2
+1|3180|0|86|16122026|900230999|departures,2026-12-17,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-17T00:01:00+01:00,1.0,0,6
+1|20237|0|86|16122026|900230999|departures,2026-12-17,S Potsdam Hauptbahnhof,dep,ICE 1540,express,2026-12-17T00:20:00+01:00,1.0,0,3
+1|3157|0|86|16122026|900230999|departures,2026-12-17,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-17T00:21:00+01:00,1.0,0,7
+1|20237|0|86|16122026|900230999|arrivals,2026-12-17,S Potsdam Hauptbahnhof,arr,ICE 1540,express,2026-12-17T00:18:00+01:00,1.0,0,3
+1|20340|0|86|16122026|900230999|arrivals,2026-12-17,S Potsdam Hauptbahnhof,arr,ICE 645,express,2026-12-17T00:02:00+01:00,52.0,0,1
+1|20237|0|86|16122026|900053301|departures,2026-12-17,S Wannsee Bhf (Berlin),dep,ICE 1540,express,2026-12-17T00:11:00+01:00,1.0,0,5
+1|3180|0|86|16122026|900053301|departures,2026-12-17,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-17T00:12:00+01:00,3.0,0,4
+1|103175|9|86|16122026|900053301|departures,2026-12-17,S Wannsee Bhf (Berlin),dep,S1,suburban,2026-12-17T00:14:00+01:00,1.0,0,3
+1|3180|0|86|16122026|900053301|arrivals,2026-12-17,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-17T00:12:00+01:00,1.0,0,4
+1|103175|8|86|16122026|900066102|departures,2026-12-17,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-17T00:09:00+01:00,1.0,0,2
+1|116|4|86|16122026|900066102|departures,2026-12-17,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-17T00:16:00+01:00,1.0,0,1
+1|103175|8|86|16122026|900066102|arrivals,2026-12-17,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-17T00:09:00+01:00,1.0,0,2
+1|116|4|86|16122026|900066102|arrivals,2026-12-17,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-17T00:16:00+01:00,0.0,0,1
