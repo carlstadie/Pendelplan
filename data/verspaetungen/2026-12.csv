@@ -25265,3 +25265,11 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|23|2|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:09:00+01:00,0.0,0,2
 1|120|12|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:16:00+01:00,0.0,0,1
 1|387|3|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:19:00+01:00,1.0,0,2
+1|23|3|86|23122026|900066102|departures,2026-12-23,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-23T14:29:00+01:00,0.0,0,2
+1|384|0|86|23122026|900066102|departures,2026-12-23,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-23T14:39:00+01:00,0.0,0,2
+1|462|14|86|23122026|900066102|departures,2026-12-23,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-23T14:46:00+01:00,1.0,0,1
+1|10|0|86|23122026|900066102|departures,2026-12-23,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-23T14:49:00+01:00,1.0,0,2
+1|23|3|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:29:00+01:00,0.0,0,2
+1|384|0|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:39:00+01:00,0.0,0,2
+1|462|14|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:46:00+01:00,0.0,0,1
+1|10|0|86|23122026|900066102|arrivals,2026-12-23,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-23T14:49:00+01:00,0.0,0,2
