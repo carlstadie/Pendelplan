@@ -28722,3 +28722,15 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|28|2|86|25122026|900066102|arrivals,2026-12-25,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-25T22:29:00+01:00,1.0,0,2
 1|410|0|86|25122026|900066102|arrivals,2026-12-25,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-25T22:39:00+01:00,0.0,0,2
 1|28|3|86|25122026|900066102|arrivals,2026-12-25,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-25T22:49:00+01:00,5.0,0,2
+1|3000|1|86|25122026|900230999|departures,2026-12-25,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-25T23:01:00+01:00,1.0,0,7
+1|103431|0|86|25122026|900230999|arrivals,2026-12-25,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-25T23:08:00+01:00,0.0,0,3
+1|20783|0|86|25122026|900230999|arrivals,2026-12-25,S Potsdam Hauptbahnhof,arr,ICE 945,express,2026-12-25T22:58:00+01:00,57.0,0,4
+1|117681|0|86|25122026|900230999|arrivals,2026-12-25,S Potsdam Hauptbahnhof,arr,ICE 955,express,2026-12-25T22:58:00+01:00,57.0,0,4
+1|103431|0|86|25122026|900053301|departures,2026-12-25,S Wannsee Bhf (Berlin),dep,RE1,regional,2026-12-25T23:02:00+01:00,0.0,0,5
+1|103431|0|86|25122026|900053301|arrivals,2026-12-25,S Wannsee Bhf (Berlin),arr,RE1,regional,2026-12-25T23:01:00+01:00,0.0,0,5
+1|117|2|86|25122026|900066102|departures,2026-12-25,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-25T22:56:00+01:00,1.0,0,1
+1|410|1|86|25122026|900066102|departures,2026-12-25,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-25T22:59:00+01:00,0.0,0,2
+1|445|0|86|25122026|900066102|departures,2026-12-25,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-25T23:06:00+01:00,1.0,0,1
+1|117|2|86|25122026|900066102|arrivals,2026-12-25,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-25T22:56:00+01:00,0.0,0,1
+1|410|1|86|25122026|900066102|arrivals,2026-12-25,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-25T22:59:00+01:00,0.0,0,2
+1|445|0|86|25122026|900066102|arrivals,2026-12-25,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-25T23:06:00+01:00,0.0,0,1
