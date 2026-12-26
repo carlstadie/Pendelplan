@@ -29042,3 +29042,33 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|114|1|86|26122026|900066102|departures,2026-12-26,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-26T08:16:00+01:00,0.0,0,1
 1|9|0|86|26122026|900066102|arrivals,2026-12-26,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-26T08:09:00+01:00,1.0,0,2
 1|114|1|86|26122026|900066102|arrivals,2026-12-26,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-26T08:16:00+01:00,0.0,0,1
+1|103296|0|86|26122026|900230999|departures,2026-12-26,S Potsdam Hauptbahnhof,dep,RE1,regional,2026-12-26T08:31:00+01:00,0.0,0,3
+1|102918|0|86|26122026|900230999|departures,2026-12-26,S Potsdam Hauptbahnhof,dep,RE1,regional,2026-12-26T08:32:00+01:00,0.0,0,4
+1|95137|0|86|26122026|900230999|departures,2026-12-26,S Potsdam Hauptbahnhof,dep,RB21,regional,2026-12-26T08:35:00+01:00,0.0,0,2
+1|3017|0|86|26122026|900230999|departures,2026-12-26,S Potsdam Hauptbahnhof,dep,S7,suburban,2026-12-26T08:41:00+01:00,1.0,0,7
+1|95644|2|86|26122026|900230999|departures,2026-12-26,S Potsdam Hauptbahnhof,dep,RB22,regional,2026-12-26T08:47:00+01:00,0.0,0,1
+1|102996|0|86|26122026|900230999|departures,2026-12-26,S Potsdam Hauptbahnhof,dep,RE1,regional,2026-12-26T08:50:00+01:00,1.0,0,4
+1|102918|0|86|26122026|900230999|arrivals,2026-12-26,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-26T08:29:00+01:00,0.0,0,4
+1|103296|0|86|26122026|900230999|arrivals,2026-12-26,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-26T08:29:00+01:00,0.0,0,3
+1|102996|0|86|26122026|900230999|arrivals,2026-12-26,S Potsdam Hauptbahnhof,arr,RE1,regional,2026-12-26T08:48:00+01:00,1.0,0,4
+1|20393|0|86|26122026|900230999|arrivals,2026-12-26,S Potsdam Hauptbahnhof,arr,ICE 942,express,2026-12-26T08:54:00+01:00,-4.0,0,3
+1|20458|0|86|26122026|900230999|arrivals,2026-12-26,S Potsdam Hauptbahnhof,arr,ICE 952,express,2026-12-26T08:54:00+01:00,-4.0,0,3
+1|2950|1|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-26T08:33:00+01:00,0.0,1,1
+1|104955|0|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,RB37,regional,2026-12-26T08:38:00+01:00,0.0,1,8
+1|3003|0|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-26T08:32:00+01:00,3.0,0,4
+1|20|1|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,S1,suburban,2026-12-26T08:34:00+01:00,1.0,0,3
+1|95900|0|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,RE7,regional,2026-12-26T08:35:00+01:00,0.0,0,5
+1|102918|0|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,RE1,regional,2026-12-26T08:39:00+01:00,0.0,0,6
+1|2978|0|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-26T08:53:00+01:00,1.0,0,1
+1|3017|0|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,S7,suburban,2026-12-26T08:52:00+01:00,3.0,0,4
+1|20|2|86|26122026|900053301|departures,2026-12-26,S Wannsee Bhf (Berlin),dep,S1,suburban,2026-12-26T08:54:00+01:00,1.0,0,3
+1|2950|1|86|26122026|900053301|arrivals,2026-12-26,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-26T08:32:00+01:00,0.0,1,1
+1|3003|0|86|26122026|900053301|arrivals,2026-12-26,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-26T08:32:00+01:00,2.0,0,4
+1|95900|0|86|26122026|900053301|arrivals,2026-12-26,S Wannsee Bhf (Berlin),arr,RE7,regional,2026-12-26T08:34:00+01:00,0.0,0,5
+1|102918|0|86|26122026|900053301|arrivals,2026-12-26,S Wannsee Bhf (Berlin),arr,RE1,regional,2026-12-26T08:38:00+01:00,0.0,0,6
+1|2978|0|86|26122026|900053301|arrivals,2026-12-26,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-26T08:52:00+01:00,0.0,0,1
+1|3017|0|86|26122026|900053301|arrivals,2026-12-26,S Wannsee Bhf (Berlin),arr,S7,suburban,2026-12-26T08:52:00+01:00,1.0,0,4
+1|20|0|86|26122026|900066102|departures,2026-12-26,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-26T08:29:00+01:00,2.0,0,2
+1|20|1|86|26122026|900066102|departures,2026-12-26,S Botanischer Garten (Berlin),dep,S1,suburban,2026-12-26T08:49:00+01:00,2.0,0,2
+1|20|0|86|26122026|900066102|arrivals,2026-12-26,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-26T08:29:00+01:00,1.0,0,2
+1|20|1|86|26122026|900066102|arrivals,2026-12-26,S Botanischer Garten (Berlin),arr,S1,suburban,2026-12-26T08:49:00+01:00,1.0,0,2
