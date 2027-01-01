@@ -1461,3 +1461,27 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|28|2|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T22:29:00+01:00,0.0,0,2
 1|410|0|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T22:39:00+01:00,0.0,0,2
 1|28|3|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T22:49:00+01:00,1.0,0,2
+1|3000|1|86|1012027|900230999|departures,2027-01-01,S Potsdam Hauptbahnhof,dep,S7,suburban,2027-01-01T23:01:00+01:00,0.0,1,7
+1|103431|0|86|1012027|900230999|departures,2027-01-01,S Potsdam Hauptbahnhof,dep,RE1,regional,2027-01-01T23:10:00+01:00,2.0,0,3
+1|3046|1|86|1012027|900230999|departures,2027-01-01,S Potsdam Hauptbahnhof,dep,S7,suburban,2027-01-01T23:21:00+01:00,1.0,0,6
+1|20788|0|86|1012027|900230999|arrivals,2027-01-01,S Potsdam Hauptbahnhof,arr,ICE 945,express,2027-01-01T22:58:00+01:00,65.0,0,4
+1|20857|0|86|1012027|900230999|arrivals,2027-01-01,S Potsdam Hauptbahnhof,arr,ICE 955,express,2027-01-01T22:58:00+01:00,65.0,0,4
+1|103431|0|86|1012027|900230999|arrivals,2027-01-01,S Potsdam Hauptbahnhof,arr,RE1,regional,2027-01-01T23:08:00+01:00,1.0,0,3
+1|2981|0|86|1012027|900230999|arrivals,2027-01-01,S Potsdam Hauptbahnhof,arr,S7,suburban,2027-01-01T23:22:00+01:00,4.0,0,7
+1|3000|1|86|1012027|900053301|departures,2027-01-01,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-01T23:12:00+01:00,0.0,1,4
+1|103431|0|86|1012027|900053301|departures,2027-01-01,S Wannsee Bhf (Berlin),dep,RE1,regional,2027-01-01T23:02:00+01:00,1.0,0,5
+1|2981|0|86|1012027|900053301|departures,2027-01-01,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-01T23:13:00+01:00,2.0,0,2
+1|26|0|86|1012027|900053301|departures,2027-01-01,S Wannsee Bhf (Berlin),dep,S1,suburban,2027-01-01T23:14:00+01:00,1.0,0,3
+1|95807|0|86|1012027|900053301|departures,2027-01-01,S Wannsee Bhf (Berlin),dep,RE7,regional,2027-01-01T23:25:00+01:00,0.0,0,6
+1|3000|1|86|1012027|900053301|arrivals,2027-01-01,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-01T23:12:00+01:00,0.0,1,4
+1|103431|0|86|1012027|900053301|arrivals,2027-01-01,S Wannsee Bhf (Berlin),arr,RE1,regional,2027-01-01T23:01:00+01:00,1.0,0,5
+1|2981|0|86|1012027|900053301|arrivals,2027-01-01,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-01T23:12:00+01:00,1.0,0,2
+1|95807|0|86|1012027|900053301|arrivals,2027-01-01,S Wannsee Bhf (Berlin),arr,RE7,regional,2027-01-01T23:24:00+01:00,0.0,0,6
+1|410|1|86|1012027|900066102|departures,2027-01-01,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-01T22:59:00+01:00,1.0,0,2
+1|47|0|86|1012027|900066102|departures,2027-01-01,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-01T23:09:00+01:00,1.0,0,2
+1|117|3|86|1012027|900066102|departures,2027-01-01,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-01T23:16:00+01:00,1.0,0,1
+1|408|0|86|1012027|900066102|departures,2027-01-01,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-01T23:19:00+01:00,0.0,0,2
+1|410|1|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T22:59:00+01:00,0.0,0,2
+1|47|0|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T23:09:00+01:00,0.0,0,2
+1|117|3|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T23:16:00+01:00,0.0,0,1
+1|408|0|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T23:19:00+01:00,0.0,0,2
