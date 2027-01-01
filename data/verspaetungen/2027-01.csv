@@ -723,3 +723,7 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|388|9|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T12:59:00+01:00,0.0,0,2
 1|441|7|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T13:06:00+01:00,0.0,0,1
 1|24|10|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T13:09:00+01:00,0.0,0,2
+1|120|9|86|1012027|900066102|departures,2027-01-01,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-01T13:16:00+01:00,0.0,0,1
+1|387|0|86|1012027|900066102|departures,2027-01-01,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-01T13:19:00+01:00,1.0,0,2
+1|120|9|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T13:16:00+01:00,0.0,0,1
+1|387|0|86|1012027|900066102|arrivals,2027-01-01,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-01T13:19:00+01:00,0.0,0,2
