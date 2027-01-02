@@ -1535,3 +1535,22 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|2979|0|86|1012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-02T00:53:00+01:00,1.0,0,1
 1|3022|0|86|1012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-02T00:52:00+01:00,3.0,0,4
 1|33|0|86|1012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S1,suburban,2027-01-02T00:54:00+01:00,1.0,0,3
+1|3023|0|86|1012027|900230999|departures,2027-01-02,S Potsdam Hauptbahnhof,dep,S7,suburban,2027-01-02T01:11:00+01:00,1.0,0,6
+1|2951|0|86|1012027|900230999|arrivals,2027-01-02,S Potsdam Hauptbahnhof,arr,S7,suburban,2027-01-02T01:22:00+01:00,0.0,1,6
+1|19385|0|86|1012027|900230999|arrivals,2027-01-02,S Potsdam Hauptbahnhof,arr,ICE 790,express,2027-01-02T01:04:00+01:00,-9.0,0,4
+1|117615|0|86|2012027|900230999|arrivals,2027-01-02,S Potsdam Hauptbahnhof,arr,7,suburban,2027-01-02T01:22:00+01:00,11.0,0,6
+1|20825|0|86|1012027|900230999|arrivals,2027-01-02,S Potsdam Hauptbahnhof,arr,ICE 947,express,2027-01-02T01:01:00+01:00,57.0,0,4
+1|20883|0|86|1012027|900230999|arrivals,2027-01-02,S Potsdam Hauptbahnhof,arr,ICE 957,express,2027-01-02T01:01:00+01:00,57.0,0,4
+1|2951|0|86|1012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-02T01:13:00+01:00,0.0,1,1
+1|117615|0|86|2012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,7,suburban,2027-01-02T01:13:00+01:00,10.0,0,1
+1|3023|0|86|1012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-02T01:22:00+01:00,2.0,0,4
+1|44|0|86|1012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S1,suburban,2027-01-02T01:24:00+01:00,0.0,0,3
+1|3001|0|86|1012027|900053301|arrivals,2027-01-02,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-02T00:32:00+01:00,2.0,0,4
+1|3022|0|86|1012027|900053301|arrivals,2027-01-02,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-02T00:52:00+01:00,1.0,0,4
+1|3023|0|86|1012027|900053301|arrivals,2027-01-02,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-02T01:22:00+01:00,1.0,0,4
+1|27|0|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T00:29:00+01:00,2.0,0,2
+1|8|0|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T00:49:00+01:00,1.0,0,2
+1|33|0|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T01:09:00+01:00,1.0,0,2
+1|27|0|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T00:29:00+01:00,1.0,0,2
+1|8|0|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T00:49:00+01:00,0.0,0,2
+1|33|0|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T01:09:00+01:00,0.0,0,2
