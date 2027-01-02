@@ -1582,3 +1582,9 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|3030|1|86|1012027|900053301|arrivals,2027-01-02,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-02T02:52:00+01:00,0.0,0,4
 1|44|1|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T02:39:00+01:00,0.0,0,2
 1|44|1|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T02:39:00+01:00,0.0,0,2
+1|3024|0|86|2012027|900230999|departures,2027-01-02,S Potsdam Hauptbahnhof,dep,S7,suburban,2027-01-02T03:11:00+01:00,1.0,0,6
+1|3024|0|86|2012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S7,suburban,2027-01-02T03:22:00+01:00,1.0,0,4
+1|43|0|86|2012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,S1,suburban,2027-01-02T03:24:00+01:00,0.0,0,3
+1|3024|0|86|2012027|900053301|arrivals,2027-01-02,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-02T03:22:00+01:00,0.0,0,4
+1|33|2|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T03:09:00+01:00,1.0,0,2
+1|33|2|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T03:09:00+01:00,0.0,0,2
