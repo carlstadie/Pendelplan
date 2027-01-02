@@ -1560,3 +1560,6 @@ key,datum,halt,art,linie,produkt,geplant,verspaetung_min,ausfall,gleis
 1|3030|0|86|1012027|900053301|arrivals,2027-01-02,S Wannsee Bhf (Berlin),arr,S7,suburban,2027-01-02T01:52:00+01:00,0.0,0,4
 1|44|0|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T01:39:00+01:00,0.0,0,2
 1|44|0|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T01:39:00+01:00,0.0,0,2
+1|117595|0|86|2012027|900053301|departures,2027-01-02,S Wannsee Bhf (Berlin),dep,RE1,regional,2027-01-02T02:02:00+01:00,0.0,0,5
+1|116|0|86|1012027|900066102|departures,2027-01-02,S Botanischer Garten (Berlin),dep,S1,suburban,2027-01-02T01:56:00+01:00,1.0,0,1
+1|116|0|86|1012027|900066102|arrivals,2027-01-02,S Botanischer Garten (Berlin),arr,S1,suburban,2027-01-02T01:56:00+01:00,0.0,0,1
